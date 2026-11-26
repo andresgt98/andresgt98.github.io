@@ -1,8 +1,6 @@
 /* Contenido del portafolio. Para agregar un proyecto, copia un bloque de PROJECTS
    y pon su imagen en assets/img/projects/ (proporción 808 x 632). */
 
-const BEHANCE = "https://www.behance.net/gallery/";
-
 /* Orden de los proyectos destacados en el menú de la portada. */
 const FEATURED = ["nine-years-mobile", "next-legends", "hidrocarburos-floorhand", "captain-toonhead", "vial-security"];
 
@@ -11,6 +9,9 @@ const FILTERS = ["all", "vr", "games", "ports", "web"];
 const PROJECTS = [
   {
     id: "nine-years-mobile",
+    theme: { mode: 0, colors: ["#0b0b2a", "#6a1f96", "#37e0e6"] },
+    short: { es: "9 Years of Shadows", en: "9 Years of Shadows" },
+    focus: "72% center",
     tags: ["games", "ports"],
     tech: "Unity 2D",
     title: { es: "9 Years of Shadows para móviles", en: "9 Years of Shadows on mobile" },
@@ -23,11 +24,13 @@ const PROJECTS = [
     links: [
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.crunchyroll.gv.nineyearsofshadows.game" },
       { label: "App Store", url: "https://apps.apple.com/us/app/crunchyroll-9-years-of-shadows/id6633443942" }
-    ],
-    behance: "226030879/9-Years-of-shadow-mobiles-porting"
+    ]
   },
   {
     id: "next-legends",
+    theme: { mode: 1, colors: ["#100a09", "#b8431a", "#ffd9a0"] },
+    short: { es: "The Next Legends", en: "The Next Legends" },
+    focus: "28% center",
     tags: ["games"],
     tech: "Unity 3D",
     title: { es: "Muhammad Ali: The Next Legends", en: "Muhammad Ali: The Next Legends" },
@@ -36,11 +39,13 @@ const PROJECTS = [
       en: "Development lead on this boxing game."
     },
     studio: "Futureverse, Polygonus",
-    videos: ["pEft1ea0JWI"],
-    behance: "214453353/THE-NEXT-LEGENDS-Futurevers-Polygonus"
+    videos: ["pEft1ea0JWI"]
   },
   {
     id: "hidrocarburos-floorhand",
+    theme: { mode: 2, colors: ["#150a0a", "#c2181f", "#ffd21f"] },
+    short: { es: "Cuñero VR", en: "Floorhand VR" },
+    focus: "60% center",
     tags: ["vr"],
     tech: "Unity, Meta Quest 2",
     title: { es: "Entrenamiento de cuñero en VR", en: "VR floorhand training" },
@@ -49,11 +54,13 @@ const PROJECTS = [
       en: "Simulator to learn the floorhand job on an oil rig, facing the real risks in a safe environment."
     },
     studio: "Indie Level Studio",
-    videos: ["GCHyZ7c7nUk"],
-    behance: "149341471/Hidrocarbons-Oculus-quest-2-made-with-Indie-Level"
+    videos: ["GCHyZ7c7nUk"]
   },
   {
     id: "captain-toonhead",
+    theme: { mode: 3, colors: ["#13324f", "#e8286f", "#ffd53d"] },
+    short: { es: "Captain Toonhead", en: "Captain Toonhead" },
+    focus: "40% center",
     tags: ["games"],
     tech: "Unreal Engine 4",
     title: { es: "Captain Toonhead vs the Punks from Outer Space", en: "Captain Toonhead vs the Punks from Outer Space" },
@@ -62,11 +69,13 @@ const PROJECTS = [
       en: "Implemented the game’s localization into multiple languages."
     },
     studio: "Teravision, Indie Level Studio",
-    videos: [],
-    behance: "217787941/Captain-Toon-head-Localization-implementation"
+    videos: []
   },
   {
     id: "vial-security",
+    theme: { mode: 4, colors: ["#08121f", "#2f5570", "#ff5a52"] },
+    short: { es: "Seguridad vial", en: "Road safety" },
+    focus: "62% center",
     tags: ["vr"],
     tech: "Unity 3D, VR, PC",
     title: { es: "Simulador de seguridad vial", en: "Road safety driving simulator" },
@@ -75,11 +84,11 @@ const PROJECTS = [
       en: "Recreates situations such as rain or drunk driving and scores mistakes like speeding and running lights. Runs in VR with hand tracking and on PC."
     },
     studio: "Indie Level Studio",
-    videos: ["Ctt-9T1OSvI", "njfQVCf_amc", "DhKsTKb_4oE"],
-    behance: "123355087/Vial-Security-Made-with-IndieLevelStudio"
+    videos: ["Ctt-9T1OSvI", "njfQVCf_amc", "DhKsTKb_4oE"]
   },
   {
     id: "nine-years-patch",
+    theme: { mode: 5, colors: ["#04121c", "#8a3606", "#ffab33"] },
     tags: ["games", "ports"],
     tech: "Unity 2D, FMOD",
     title: { es: "9 Years of Shadows: parche para Steam y Switch", en: "9 Years of Shadows: Steam and Switch patch" },
@@ -88,11 +97,11 @@ const PROJECTS = [
       en: "Replaced Rewired with Unity’s new Input System."
     },
     studio: "Halberd Studios, Indie Level Studio",
-    videos: [],
-    behance: "226031893/9-Years-of-shadow-patch"
+    videos: []
   },
   {
     id: "hidrocarburos-sim",
+    theme: { mode: 6, colors: ["#0b130e", "#2c8f55", "#ff5a45"] },
     tags: ["vr"],
     tech: "Unity, Meta Quest 2",
     title: { es: "Entrenamiento de encuellador en VR", en: "VR derrickman training" },
@@ -101,11 +110,11 @@ const PROJECTS = [
       en: "Virtual reality simulator of the derrickman job on an oil rig."
     },
     studio: "Indie Level Studio",
-    videos: ["FwM6JLurTF0"],
-    behance: "149342149/Hidrocarbons-Quest-2-made-with-Indie-Level-Studio"
+    videos: ["FwM6JLurTF0"]
   },
   {
     id: "vds-laboratory",
+    theme: { mode: 2, colors: ["#120a1c", "#7a2fd0", "#ff8a1f"] },
     tags: ["vr"],
     tech: "Unity, Meta Quest 2",
     title: { es: "Laboratorio del Valle del Software", en: "Valle del Software laboratory" },
@@ -114,11 +123,11 @@ const PROJECTS = [
       en: "Interactive virtual reality laboratory."
     },
     studio: "Indie Level Studio",
-    videos: ["QPr4bPUnyz0"],
-    behance: "149339849/VdS-Laboratory-Oculus-Quest-2-made-with-Indie-Level"
+    videos: ["QPr4bPUnyz0"]
   },
   {
     id: "valle-del-software",
+    theme: { mode: 6, colors: ["#06151f", "#1a9fbf", "#b8ff4d"] },
     tags: ["vr"],
     tech: "Unity, AR/VR",
     title: { es: "Centros del Valle del Software", en: "Valle del Software centers" },
@@ -127,11 +136,11 @@ const PROJECTS = [
       en: "Immersive experience built for the Valle del Software centers."
     },
     studio: "Indie Level Studio",
-    videos: ["vOcoCNaoeMs"],
-    behance: "173802197/Valle-del-Software-centers-made-with-indie-level-studio"
+    videos: ["vOcoCNaoeMs"]
   },
   {
     id: "terra-vr",
+    theme: { mode: 7, colors: ["#250405", "#a8140d", "#6dff8a"] },
     tags: ["vr", "games"],
     tech: "Unity, HTC Vive, Rift, Quest",
     title: { es: "Terra: juegos educativos en VR", en: "Terra: educational VR games" },
@@ -140,11 +149,11 @@ const PROJECTS = [
       en: "Game design, interaction design and programming for educational VR games."
     },
     studio: "Indie Level Studio",
-    videos: [],
-    behance: "115000175/Terra-VR-Educational-Games-Indie-Level-Studio"
+    videos: []
   },
   {
     id: "bodyguard",
+    theme: { mode: 8, colors: ["#14123a", "#6a55d6", "#5ff0e8"] },
     tags: ["games", "web"],
     tech: "Unity 2D, WebGL",
     title: { es: "Bodyguard", en: "Bodyguard" },
@@ -153,11 +162,11 @@ const PROJECTS = [
       en: "2D action game built for the browser."
     },
     studio: "Indie Level Studio",
-    videos: ["oMeyoXYBsIg"],
-    behance: "149337995/Bodyguard-Unity-Web-GL"
+    videos: ["oMeyoXYBsIg"]
   },
   {
     id: "princesa-mitos",
+    theme: { mode: 9, colors: ["#052019", "#1f9c7a", "#f3ee8a"] },
     tags: ["games"],
     tech: "Unity 3D",
     title: { es: "La princesa de los mitos", en: "La princesa de los mitos" },
@@ -166,8 +175,7 @@ const PROJECTS = [
       en: "Minigame where I worked on game design, programming and 3D art."
     },
     studio: "Indie Level Studio",
-    videos: [],
-    behance: "114696099/Princesa-de-los-mitos-Minijuego-Indie-Level-Studio"
+    videos: []
   }
 ];
 
@@ -178,7 +186,6 @@ const UI = {
     pageTitle: "Andrés Galvis, desarrollador de videojuegos y VR",
     watch: "Ver video",
     watchN: "Video",
-    behance: "Ver en Behance",
     youtube: "Abrir en YouTube",
     madeWith: "Con",
     all: "Todos",
@@ -194,17 +201,19 @@ const UI = {
     pageTitle: "Andrés Galvis, game and VR developer",
     skip: "Skip to content",
     navLabel: "Main",
-    navProjects: "Projects",
+    navHome: "Home",
+    navProjects: "Collection",
     navSoftware: "Software",
     navAbout: "Profile",
     navContact: "Contact",
     langLabel: "Language",
-    heroTitle: "I make video games and virtual reality experiences.",
-    heroText: "I’m Andrés Galvis, a senior game and VR developer based in Medellín, Colombia. Available for full-time work.",
+    effects: "Effects",
+    ready: "Available for full-time work",
+    heroTitle: "I make video games and virtual reality experiences",
+    heroText: "I’m Andrés Galvis, a senior game and VR developer based in Medellín, Colombia.",
     ctaMail: "Email me",
     featuredLabel: "Featured projects",
-    hint: "Use the arrow keys to switch projects.",
-    workTitle: "All projects",
+    workTitle: "Project collection",
     filterLabel: "Filter projects",
     softTitle: "Point of sale for a pastry shop",
     softStatus: "In development with React",
@@ -235,7 +244,6 @@ const UI = {
     close: "Close",
     watch: "Watch video",
     watchN: "Video",
-    behance: "View on Behance",
     youtube: "Open on YouTube",
     madeWith: "With",
     all: "All",

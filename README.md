@@ -47,7 +47,9 @@ git push
 | --- | --- |
 | Proyectos y textos en inglés | `assets/js/data.js` |
 | Textos en español, contacto y tecnologías | `index.html` |
-| Colores y tipografías | variables al inicio de `assets/css/styles.css` |
+| Colores de la interfaz y tipografías | variables al inicio de `assets/css/styles.css` |
+| Fondo de cada proyecto | `theme` en `assets/js/data.js`: `mode` elige el patrón y `colors` son base, principal y luz |
+| Patrones animados (shaders) | `assets/js/background.js`: 0 sombras, 1 reflectores, 2 panal, 3 cómic, 4 carretera, 5 brasas, 6 rejilla VR, 7 células, 8 píxeles, 9 aurora |
 | Portadas | `assets/img/projects/` (808 x 632, WebP) |
 | Imagen al compartir el enlace | `assets/img/og.png` (1200 x 630) |
 

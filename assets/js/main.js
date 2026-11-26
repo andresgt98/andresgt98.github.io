@@ -26,10 +26,13 @@
 
   const params = new URLSearchParams(location.search);
   const asked = params.get("lang") || store.get("lang") || (navigator.language || "es").slice(0, 2);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const savedFx = store.get("fx");
   const state = {
     lang: asked === "es" ? "es" : "en",
     filter: FILTERS.includes(params.get("filtro")) ? params.get("filtro") : "all",
-    featured: FEATURED[0]
+    featured: FEATURED.includes(params.get("proyecto")) ? params.get("proyecto") : FEATURED[0],
+    effects: savedFx ? savedFx === "on" : !reduced.matches
   };
   const t = (key) => UI[state.lang][key] ?? UI.es[key] ?? key;
 
@@ -37,9 +40,28 @@
     const url = new URL(location.href);
     if (state.filter === "all") url.searchParams.delete("filtro");
     else url.searchParams.set("filtro", state.filter);
+    if (state.featured === FEATURED[0]) url.searchParams.delete("proyecto");
+    else url.searchParams.set("proyecto", state.featured);
     if (url.searchParams.has("lang")) url.searchParams.set("lang", state.lang);
     history.replaceState(null, "", url);
   };
+
+  /* Efectos */
+  const applyEffects = () => {
+    document.documentElement.classList.toggle("still", !state.effects);
+    $("#fx-toggle").setAttribute("aria-pressed", String(state.effects));
+    Background.setPaused(!state.effects);
+  };
+  $("#fx-toggle").addEventListener("click", () => {
+    state.effects = !state.effects;
+    store.set("fx", state.effects ? "on" : "off");
+    applyEffects();
+  });
+  reduced.addEventListener("change", () => {
+    if (store.get("fx")) return;
+    state.effects = !reduced.matches;
+    applyEffects();
+  });
 
   /* Reproductor de video: el iframe solo se carga cuando alguien lo pide. */
   const player = $("#player");
@@ -50,7 +72,6 @@
       src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
       title: project.title[state.lang],
       allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
-      allowfullscreen: "",
       referrerpolicy: "strict-origin-when-cross-origin"
     }));
     const others = project.videos.length > 1
@@ -61,59 +82,71 @@
       : [];
     $("#player-foot").replaceChildren(...others,
       el("a", { href: `https://www.youtube.com/watch?v=${id}`, target: "_blank", rel: "noopener" }, t("youtube")));
-    if (!player.open) player.showModal();
+    if (!player.open) {
+      player.showModal();
+      Background.setPaused(true);
+    }
   };
   $("#close").addEventListener("click", () => player.close());
   player.addEventListener("click", (event) => { if (event.target === player) player.close(); });
-  player.addEventListener("close", () => $("#frame").replaceChildren());
+  player.addEventListener("close", () => {
+    $("#frame").replaceChildren();
+    Background.setPaused(!state.effects);
+  });
 
-  const actions = (p) => el("div", { class: "actions" },
-    p.videos.length > 0 && el("button", { type: "button", class: "btn btn-main", onclick: () => openVideo(p) }, t("watch")),
-    ...(p.links || []).map((l) => el("a", { class: "btn", href: l.url, target: "_blank", rel: "noopener" }, l.label)),
-    el("a", { class: "btn", href: BEHANCE + p.behance, target: "_blank", rel: "noopener" }, t("behance"))
-  );
+  const actions = (p, big) => {
+    const items = [
+      p.videos.length > 0 && el("button", { type: "button", class: `btn btn-main${big ? " btn-big" : ""}`, onclick: () => openVideo(p) }, t("watch")),
+      ...(p.links || []).map((l) => el("a", { class: "btn", href: l.url, target: "_blank", rel: "noopener" }, l.label))
+    ].filter(Boolean);
+    return items.length ? el("div", { class: "actions" }, ...items) : null;
+  };
 
   const credits = (p) => el("p", { class: "credits" },
     el("span", { translate: "no" }, p.tech),
     el("span", {}, `${t("madeWith")} ${p.studio}`));
 
-  /* Menú de selección de la portada. */
-  const renderScreen = () => {
+  /* Sala de selección de la portada */
+  const renderBriefing = () => {
     const p = byId[state.featured];
-    const screen = $("#screen");
-    screen.setAttribute("aria-labelledby", `tab-${p.id}`);
-    screen.replaceChildren(
-      el("img", { src: image(p), alt: p.title[state.lang], width: 808, height: 632, fetchpriority: "high" }),
-      el("div", { class: "screen-info" },
+    const panel = $("#briefing");
+    panel.setAttribute("aria-labelledby", `tab-${p.id}`);
+    panel.replaceChildren(...[
+      el("div", { class: "copy" },
         el("h2", {}, p.title[state.lang]),
         el("p", {}, p.text[state.lang]),
-        credits(p),
-        actions(p))
-    );
+        credits(p)),
+      actions(p, true)
+    ].filter(Boolean));
   };
 
   const choose = (id, focus) => {
     state.featured = id;
-    $$("#menu [role=tab]").forEach((tab) => {
+    $$("#party [role=tab]").forEach((tab) => {
       const on = tab.id === `tab-${id}`;
       tab.setAttribute("aria-selected", String(on));
       tab.tabIndex = on ? 0 : -1;
       if (on && focus) tab.focus();
     });
-    renderScreen();
+    renderBriefing();
+    Background.set(byId[id].theme);
   };
 
-  const renderMenu = () => {
-    $("#menu").replaceChildren(...FEATURED.map((id) => el("button", {
-      type: "button", role: "tab", id: `tab-${id}`, "aria-controls": "screen",
-      onclick: () => choose(id)
-    },
-      el("img", { src: image(byId[id]), alt: "", width: 80, height: 63 }),
-      el("span", {}, byId[id].title[state.lang]))));
+  const renderParty = () => {
+    $("#party").replaceChildren(...FEATURED.map((id) => {
+      const p = byId[id];
+      return el("button", {
+        type: "button", role: "tab", class: "slot", id: `tab-${id}`, "aria-controls": "briefing",
+        onclick: () => { choose(id); syncUrl(); }
+      },
+        el("span", { class: "slot-inner" },
+          el("img", { src: image(p), alt: "", width: 808, height: 632, style: `object-position: ${p.focus || "center"}` }),
+          el("span", { class: "slot-name" }, (p.short || p.title)[state.lang])));
+    }));
     choose(state.featured);
   };
 
-  $("#menu").addEventListener("keydown", (event) => {
+  $("#party").addEventListener("keydown", (event) => {
     const now = FEATURED.indexOf(state.featured);
     const last = FEATURED.length - 1;
     const next = {
@@ -124,9 +157,23 @@
     if (next === undefined) return;
     event.preventDefault();
     choose(FEATURED[next], true);
+    syncUrl();
   });
 
-  /* Catálogo completo con filtros. */
+  /* Colección: al detenerse sobre un proyecto, el fondo toma su paleta. */
+  let hover = 0;
+  const preview = (p) => {
+    clearTimeout(hover);
+    hover = setTimeout(() => Background.set(p.theme), 320);
+  };
+
+  const tilt = (card, event) => {
+    if (!state.effects || event.pointerType !== "mouse") return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - 0.5) * 7}deg`);
+    card.style.setProperty("--rx", `${(0.5 - (event.clientY - box.top) / box.height) * 6}deg`);
+  };
+
   const renderGrid = () => {
     const list = PROJECTS.filter((p) => state.filter === "all" || p.tags.includes(state.filter));
     $("#grid").replaceChildren(...list.map((p) => {
@@ -135,11 +182,21 @@
         ? el("button", { type: "button", class: "cover", "aria-label": `${t("watch")}: ${p.title[state.lang]}`, onclick: () => openVideo(p) },
             picture, el("span", { class: "play", "aria-hidden": "true" }))
         : el("div", { class: "cover" }, picture);
-      return el("li", { class: "card" }, cover,
+      const card = el("li", { class: "card", style: `--own: ${p.theme.colors[2]}; view-transition-name: card-${p.id}` },
+        cover,
         el("h3", {}, p.title[state.lang]),
         el("p", {}, p.text[state.lang]),
         credits(p),
         actions(p));
+      card.addEventListener("pointerenter", () => preview(p));
+      card.addEventListener("focusin", () => preview(p));
+      card.addEventListener("pointerleave", () => {
+        clearTimeout(hover);
+        card.style.removeProperty("--rx");
+        card.style.removeProperty("--ry");
+      });
+      card.addEventListener("pointermove", (event) => tilt(card, event));
+      return card;
     }));
     $("#count").textContent = `${list.length} ${t("shown")}`;
   };
@@ -150,11 +207,32 @@
       onclick: () => {
         state.filter = f;
         $$("#filters .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === f)));
-        renderGrid();
+        /* Si se cambia de filtro muy rápido, el navegador descarta la animación anterior. */
+        if (state.effects && document.startViewTransition) document.startViewTransition(renderGrid).ready.catch(() => {});
+        else renderGrid();
         syncUrl();
       }
     }, t(f))));
   };
+
+  /* Sección activa en la barra; al volver a la portada regresa su paleta. */
+  const links = $$(".top nav a");
+  const sections = links.map((a) => $(a.getAttribute("href")));
+  let current = null;
+  const spy = () => {
+    const line = innerHeight * 0.4;
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const active = atEnd ? sections.at(-1) : sections.filter((s) => s.getBoundingClientRect().top <= line).at(-1) || sections[0];
+    if (active === current) return;
+    const returning = current && active.id === "inicio";
+    current = active;
+    links.forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === `#${active.id}`)));
+    if (returning) {
+      clearTimeout(hover);
+      Background.set(byId[state.featured].theme);
+    }
+  };
+  addEventListener("scroll", spy, { passive: true });
 
   const applyLanguage = () => {
     document.documentElement.lang = state.lang;
@@ -163,7 +241,7 @@
     $$("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); });
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
     $("#copied").textContent = "";
-    renderMenu();
+    renderParty();
     renderFilters();
     renderGrid();
   };
@@ -181,8 +259,10 @@
     $("#copied").textContent = t(ok ? "copiedOk" : "copiedNo");
   });
 
+  applyEffects();
   applyLanguage();
 
   /* Los enlaces con ancla llegan antes de que exista el contenido generado. */
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  spy();
 })();

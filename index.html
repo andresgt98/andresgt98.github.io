@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andrés Galvis, desarrollador de videojuegos y VR</title>
   <meta name="description" content="Portafolio de Andrés Galvis, desarrollador senior de videojuegos y realidad virtual en Medellín, Colombia. Unity, Unreal Engine, Meta Quest, consolas, móvil y web.">
-  <meta name="theme-color" content="#17123a">
+  <meta name="theme-color" content="#0f1923">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Andrés Galvis, desarrollador de videojuegos y VR">
   <meta property="og:description" content="Videojuegos para consola, móvil y web, y simuladores de realidad virtual.">
@@ -19,103 +19,105 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="slashes" aria-hidden="true"></div>
+
   <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
 
-  <header class="top wrap">
-    <a class="brand" href="#main" translate="no">Andrés Galvis</a>
+  <header class="top">
+    <a class="brand" href="#inicio" translate="no">Andrés Galvis</a>
     <nav aria-label="Principal" data-i18n-label="navLabel">
-      <a href="#proyectos" data-i18n="navProjects">Proyectos</a>
+      <a href="#inicio" data-i18n="navHome">Inicio</a>
+      <a href="#proyectos" data-i18n="navProjects">Colección</a>
       <a href="#software" data-i18n="navSoftware">Software</a>
       <a href="#perfil" data-i18n="navAbout">Perfil</a>
       <a href="#contacto" data-i18n="navContact">Contacto</a>
     </nav>
-    <div class="lang" role="group" aria-label="Idioma" data-i18n-label="langLabel">
-      <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <div class="tools">
+      <button type="button" class="fx-toggle" id="fx-toggle" aria-pressed="true">
+        <span class="diamond" aria-hidden="true"></span><span data-i18n="effects">Efectos</span>
+      </button>
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-label="langLabel">
+        <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="lobby wrap" id="inicio" aria-labelledby="hero-title">
       <div class="intro">
-        <h1 id="hero-title" data-i18n="heroTitle">Hago videojuegos y experiencias de realidad virtual.</h1>
-        <div class="intro-side">
-          <p data-i18n="heroText">Soy Andrés Galvis, desarrollador senior de videojuegos y VR en Medellín, Colombia. Disponible para trabajar a tiempo completo.</p>
-          <div class="actions">
-            <a class="btn btn-main" href="mailto:andresgt.6@gmail.com" data-i18n="ctaMail">Escríbeme</a>
-            <a class="btn" href="http://linkedin.com/in/andres-galvis-torres-621758219/" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
+        <p class="ready"><span class="diamond" aria-hidden="true"></span><span data-i18n="ready">Disponible para tiempo completo</span></p>
+        <h1 id="hero-title" data-i18n="heroTitle">Hago videojuegos y experiencias de realidad virtual</h1>
+        <p class="sub" data-i18n="heroText">Soy Andrés Galvis, desarrollador senior de videojuegos y VR en Medellín, Colombia.</p>
       </div>
 
-      <div class="select" id="select">
-        <div class="screen" id="screen" role="tabpanel" tabindex="0"></div>
-        <div class="menu">
-          <div role="tablist" aria-orientation="vertical" aria-label="Proyectos destacados" data-i18n-label="featuredLabel" id="menu"></div>
-          <p class="hint" data-i18n="hint">Usa las flechas del teclado para cambiar de proyecto.</p>
-        </div>
-      </div>
-      <noscript><p>Activa JavaScript para ver los proyectos, o míralos en <a href="https://www.behance.net/andresgalvis3">Behance</a>.</p></noscript>
+      <div class="party" role="tablist" aria-label="Proyectos destacados" data-i18n-label="featuredLabel" id="party"></div>
+
+      <div class="briefing" id="briefing" role="tabpanel" tabindex="0"></div>
+      <noscript><p>Activa JavaScript para ver los proyectos.</p></noscript>
     </section>
 
-    <section class="work wrap" id="proyectos" aria-labelledby="work-title">
+    <section class="collection wrap" id="proyectos" aria-labelledby="work-title">
       <div class="section-head">
-        <h2 id="work-title" data-i18n="workTitle">Todos los proyectos</h2>
+        <h2 id="work-title" data-i18n="workTitle">Colección de proyectos</h2>
         <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos" data-i18n-label="filterLabel"></div>
       </div>
       <p class="sr-only" id="count" aria-live="polite"></p>
       <ul class="grid" id="grid"></ul>
     </section>
 
-    <section class="software" id="software" aria-labelledby="soft-title">
-      <div class="wrap two">
+    <section class="software wrap" id="software" aria-labelledby="soft-title">
+      <div class="panel two">
         <div>
+          <p class="tag" data-i18n="softStatus">En desarrollo con React</p>
           <h2 id="soft-title" data-i18n="softTitle">Punto de venta para una pastelería</h2>
-          <p class="status" data-i18n="softStatus">En desarrollo con React</p>
-          <p data-i18n="softText">También construyo software de gestión. Este sistema reúne la venta en mostrador y el control del negocio en una sola aplicación.</p>
+          <p class="lead" data-i18n="softText">También construyo software de gestión. Este sistema reúne la venta en mostrador y el control del negocio en una sola aplicación.</p>
         </div>
-        <dl class="features">
-          <div><dt data-i18n="feat1">Caja registradora</dt><dd data-i18n="feat1d">Registro de las ventas del día en el mostrador.</dd></div>
-          <div><dt data-i18n="feat2">Consulta de ventas</dt><dd data-i18n="feat2d">Una aplicación para revisar cómo van las ventas.</dd></div>
-          <div><dt data-i18n="feat3">Registros mensuales</dt><dd data-i18n="feat3d">Historial de ventas organizado por mes.</dd></div>
-          <div><dt data-i18n="feat4">Cierres de caja</dt><dd data-i18n="feat4d">Cierre y control del dinero al final de cada jornada.</dd></div>
+        <ul class="missions">
+          <li><h3 data-i18n="feat1">Caja registradora</h3><p data-i18n="feat1d">Registro de las ventas del día en el mostrador.</p></li>
+          <li><h3 data-i18n="feat2">Consulta de ventas</h3><p data-i18n="feat2d">Una aplicación para revisar cómo van las ventas.</p></li>
+          <li><h3 data-i18n="feat3">Registros mensuales</h3><p data-i18n="feat3d">Historial de ventas organizado por mes.</p></li>
+          <li><h3 data-i18n="feat4">Cierres de caja</h3><p data-i18n="feat4d">Cierre y control del dinero al final de cada jornada.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="profile wrap" id="perfil" aria-labelledby="about-title">
+      <div class="panel two">
+        <div>
+          <h2 id="about-title" data-i18n="aboutTitle">Perfil</h2>
+          <p class="lead" data-i18n="aboutText1">Llevo más de 6 años desarrollando con Unity, con foco en Meta Quest, juegos 2D, WebGL y Kinect V2. He trabajado en simuladores de entrenamiento, juegos educativos, adaptaciones a móvil y parches para Steam y Nintendo Switch.</p>
+          <p class="lead" data-i18n="aboutText2">Me gusta escribir código compacto, modular y fácil de reorganizar. En The Next Legends fui líder de desarrollo.</p>
+          <p class="lead" data-i18n="aboutText3">He colaborado con Indie Level Studio, Halberd Studios, Teravision, Futureverse y Polygonus.</p>
+        </div>
+        <dl class="stack">
+          <div><dt data-i18n="stackEngines">Motores y lenguajes</dt><dd translate="no">Unity, Unreal Engine, C#, React</dd></div>
+          <div><dt data-i18n="stackPlatforms">Plataformas</dt><dd data-i18n="stackPlatformsV">Nintendo Switch, Steam, Android, iOS, WebGL y PC</dd></div>
+          <div><dt data-i18n="stackXR">Realidad virtual y sensores</dt><dd data-i18n="stackXRV">Meta Quest 2, Oculus Rift, HTC Vive, seguimiento de manos y Kinect V2</dd></div>
+          <div><dt data-i18n="stackWork">En proyectos</dt><dd data-i18n="stackWorkV">Input System de Unity, localización, controles táctiles, publicación en tiendas e integración de la API de Crunchyroll</dd></div>
+          <div><dt data-i18n="stackTools">Herramientas</dt><dd translate="no">Visual Studio, Android Studio, GitHub, FMOD, FileZilla</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="about wrap two" id="perfil" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title" data-i18n="aboutTitle">Perfil</h2>
-        <p data-i18n="aboutText1">Llevo más de 6 años desarrollando con Unity, con foco en Meta Quest, juegos 2D, WebGL y Kinect V2. He trabajado en simuladores de entrenamiento, juegos educativos, adaptaciones a móvil y parches para Steam y Nintendo Switch.</p>
-        <p data-i18n="aboutText2">Me gusta escribir código compacto, modular y fácil de reorganizar. En The Next Legends fui líder de desarrollo.</p>
-        <p data-i18n="aboutText3">He colaborado con Indie Level Studio, Halberd Studios, Teravision, Futureverse y Polygonus.</p>
-      </div>
-      <dl class="stack">
-        <div><dt data-i18n="stackEngines">Motores y lenguajes</dt><dd translate="no">Unity, Unreal Engine, C#, React</dd></div>
-        <div><dt data-i18n="stackPlatforms">Plataformas</dt><dd data-i18n="stackPlatformsV">Nintendo Switch, Steam, Android, iOS, WebGL y PC</dd></div>
-        <div><dt data-i18n="stackXR">Realidad virtual y sensores</dt><dd data-i18n="stackXRV">Meta Quest 2, Oculus Rift, HTC Vive, seguimiento de manos y Kinect V2</dd></div>
-        <div><dt data-i18n="stackWork">En proyectos</dt><dd data-i18n="stackWorkV">Input System de Unity, localización, controles táctiles, publicación en tiendas e integración de la API de Crunchyroll</dd></div>
-        <div><dt data-i18n="stackTools">Herramientas</dt><dd translate="no">Visual Studio, Android Studio, GitHub, FMOD, FileZilla</dd></div>
-      </dl>
-    </section>
-
-    <section class="contact" id="contacto" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title" data-i18n="contactTitle">¿Tienes un juego o un simulador por construir?</h2>
-        <p class="mail"><a href="mailto:andresgt.6@gmail.com" translate="no">andresgt.6@gmail.com</a></p>
+    <section class="contact wrap" id="contacto" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contactTitle">¿Tienes un juego o un simulador por construir?</h2>
+      <p class="mail"><a href="mailto:andresgt.6@gmail.com" translate="no">andresgt.6@gmail.com</a></p>
+      <div class="actions">
+        <a class="btn btn-main btn-big" href="mailto:andresgt.6@gmail.com" data-i18n="ctaMail">Escríbeme</a>
         <button type="button" class="btn" id="copy" data-i18n="copy">Copiar correo</button>
-        <span class="copied" id="copied" role="status"></span>
-        <ul class="links">
-          <li><a href="http://linkedin.com/in/andres-galvis-torres-621758219/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/andresgt98" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://gitlab.com/andresgt.6" target="_blank" rel="noopener">GitLab</a></li>
-          <li><a href="https://www.behance.net/andresgalvis3" target="_blank" rel="noopener">Behance</a></li>
-        </ul>
       </div>
+      <p class="copied" id="copied" role="status"></p>
+      <ul class="links">
+        <li><a href="http://linkedin.com/in/andres-galvis-torres-621758219/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/andresgt98" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://gitlab.com/andresgt.6" target="_blank" rel="noopener">GitLab</a></li>
+      </ul>
     </section>
   </main>
 
@@ -129,10 +131,11 @@
       <button type="button" class="btn" id="close" data-i18n="close">Cerrar</button>
     </div>
     <div class="frame" id="frame"></div>
-    <p class="player-foot" id="player-foot"></p>
+    <div class="player-foot" id="player-foot"></div>
   </dialog>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/background.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
