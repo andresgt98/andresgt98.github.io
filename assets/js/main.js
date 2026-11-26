@@ -63,9 +63,42 @@
     applyEffects();
   });
 
-  /* Reproductor de video: el iframe solo se carga cuando alguien lo pide. */
+  /* Visor de video y capturas: el iframe y las imágenes solo se cargan cuando alguien los pide. */
   const player = $("#player");
+  const showPlayer = () => {
+    if (player.open) return;
+    player.showModal();
+    Background.setPaused(true);
+  };
+
+  let shot = null;
+  const openGallery = (project, index = 0) => {
+    shot = { project, index };
+    const { file, alt } = project.gallery[index];
+    $("#player-title").textContent = project.title[state.lang];
+    $("#frame").replaceChildren(el("img", {
+      src: `assets/img/gallery/${project.id}/${file}.webp`, alt: alt[state.lang], width: 1280, height: 720
+    }));
+    $("#player-foot").replaceChildren(...project.gallery.map((_, i) => el("button", {
+      type: "button", class: "chip", "aria-pressed": String(i === index),
+      "aria-label": `${t("screenshotN")} ${i + 1}`,
+      onclick: () => { openGallery(project, i); $$("#player-foot .chip")[i].focus(); }
+    }, String(i + 1))), el("span", { class: "caption", "aria-live": "polite" }, alt[state.lang]));
+    showPlayer();
+  };
+
+  player.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!shot || !step) return;
+    event.preventDefault();
+    const total = shot.project.gallery.length;
+    const next = (shot.index + step + total) % total;
+    openGallery(shot.project, next);
+    $$("#player-foot .chip")[next].focus();
+  });
+
   const openVideo = (project, index = 0) => {
+    shot = null;
     const id = project.videos[index];
     $("#player-title").textContent = project.title[state.lang];
     $("#frame").replaceChildren(el("iframe", {
@@ -82,10 +115,7 @@
       : [];
     $("#player-foot").replaceChildren(...others,
       el("a", { href: `https://www.youtube.com/watch?v=${id}`, target: "_blank", rel: "noopener" }, t("youtube")));
-    if (!player.open) {
-      player.showModal();
-      Background.setPaused(true);
-    }
+    showPlayer();
   };
   $("#close").addEventListener("click", () => player.close());
   player.addEventListener("click", (event) => { if (event.target === player) player.close(); });
@@ -97,6 +127,7 @@
   const actions = (p, big) => {
     const items = [
       p.videos.length > 0 && el("button", { type: "button", class: `btn btn-main${big ? " btn-big" : ""}`, onclick: () => openVideo(p) }, t("watch")),
+      p.gallery && el("button", { type: "button", class: `btn${big ? " btn-big" : ""}`, onclick: () => openGallery(p) }, t("screenshots")),
       ...(p.links || []).map((l) => el("a", { class: "btn", href: l.url, target: "_blank", rel: "noopener" }, l.label))
     ].filter(Boolean);
     return items.length ? el("div", { class: "actions" }, ...items) : null;
@@ -181,7 +212,9 @@
       const cover = p.videos.length
         ? el("button", { type: "button", class: "cover", "aria-label": `${t("watch")}: ${p.title[state.lang]}`, onclick: () => openVideo(p) },
             picture, el("span", { class: "play", "aria-hidden": "true" }))
-        : el("div", { class: "cover" }, picture);
+        : p.gallery
+          ? el("button", { type: "button", class: "cover", "aria-label": `${t("screenshots")}: ${p.title[state.lang]}`, onclick: () => openGallery(p) }, picture)
+          : el("div", { class: "cover" }, picture);
       const card = el("li", { class: "card", style: `--own: ${p.theme.colors[2]}; view-transition-name: card-${p.id}` },
         cover,
         el("h3", {}, p.title[state.lang]),

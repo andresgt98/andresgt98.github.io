@@ -51,6 +51,7 @@ git push
 | Fondo de cada proyecto | `theme` en `assets/js/data.js`: `mode` elige el patrón y `colors` son base, principal y luz |
 | Patrones animados (shaders) | `assets/js/background.js`: 0 sombras, 1 reflectores, 2 panal, 3 cómic, 4 carretera, 5 brasas, 6 rejilla VR, 7 células, 8 píxeles, 9 aurora |
 | Portadas | `assets/img/projects/` (808 x 632, WebP) |
+| Capturas de un proyecto | `gallery` en `assets/js/data.js` e imágenes en `assets/img/gallery/<id>/` (1280 x 720, WebP) |
 | Imagen al compartir el enlace | `assets/img/og.png` (1200 x 630) |
 
 `?lang=en` o `?lang=es` en la dirección fuerza un idioma.

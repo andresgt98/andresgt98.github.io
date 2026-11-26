@@ -2,11 +2,36 @@
    y pon su imagen en assets/img/projects/ (proporción 808 x 632). */
 
 /* Orden de los proyectos destacados en el menú de la portada. */
-const FEATURED = ["nine-years-mobile", "next-legends", "hidrocarburos-floorhand", "captain-toonhead", "vial-security"];
+const FEATURED = ["tmnt-rooftop-mayhem", "nine-years-mobile", "next-legends", "hidrocarburos-floorhand", "captain-toonhead"];
 
 const FILTERS = ["all", "vr", "games", "ports", "web"];
 
 const PROJECTS = [
+  {
+    id: "tmnt-rooftop-mayhem",
+    theme: { mode: 3, colors: ["#14123a", "#5b3aa6", "#6ee035"] },
+    short: { es: "TMNT: Rooftop Mayhem", en: "TMNT: Rooftop Mayhem" },
+    tags: ["games", "ports"],
+    tech: "Unity 6, URP, C#, Nex Playground",
+    title: { es: "Teenage Mutant Ninja Turtles: Rooftop Mayhem", en: "Teenage Mutant Ninja Turtles: Rooftop Mayhem" },
+    text: {
+      es: "Actualizaciones de este juego de acción controlado con el cuerpo: carga con Addressables, localización de la interfaz y herramientas de pruebas.",
+      en: "Updates for this body-controlled action game: Addressables loading, UI localization and testing tools."
+    },
+    studio: "Teravision",
+    videos: [],
+    gallery: [
+      { file: "menu", alt: { es: "Menú principal", en: "Main menu" } },
+      { file: "boss-fight", alt: { es: "Pelea contra el jefe Bebop", en: "Boss fight against Bebop" } },
+      { file: "sewers", alt: { es: "Nivel de las alcantarillas", en: "Sewers level" } },
+      { file: "rooftops", alt: { es: "Nivel de las azoteas", en: "Rooftops level" } },
+      { file: "billboard", alt: { es: "Recorrido por las azoteas", en: "Running across the rooftops" } },
+      { file: "turtle-select", alt: { es: "Selección de tortugas", en: "Turtle selection" } }
+    ],
+    links: [
+      { label: "Nex Playground", url: "https://www.nexplayground.com/en-gb/games/teenage-mutant-ninja-turtles-rooftop-mayhem" }
+    ]
+  },
   {
     id: "nine-years-mobile",
     theme: { mode: 0, colors: ["#0b0b2a", "#6a1f96", "#37e0e6"] },
@@ -187,6 +212,8 @@ const UI = {
     watch: "Ver video",
     watchN: "Video",
     youtube: "Abrir en YouTube",
+    screenshots: "Ver capturas",
+    screenshotN: "Captura",
     madeWith: "Con",
     all: "Todos",
     vr: "Realidad virtual",
@@ -245,6 +272,8 @@ const UI = {
     watch: "Watch video",
     watchN: "Video",
     youtube: "Open on YouTube",
+    screenshots: "Screenshots",
+    screenshotN: "Screenshot",
     madeWith: "With",
     all: "All",
     vr: "Virtual reality",
