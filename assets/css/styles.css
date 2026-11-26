@@ -239,6 +239,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .player-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
 .player-foot .chip[aria-pressed="true"] { background: rgb(236 232 225 / 0.14); }
 
+/* Pantallas medianas: pestañas más juntas para que la barra quepa en una fila */
+@media (min-width: 1021px) and (max-width: 1180px) {
+  .top nav a { padding-inline: 15px; }
+}
+
 @media (max-width: 1020px) {
   .brand { font-size: 1.5rem; padding-right: 44px; }
   .top nav { order: 1; width: 100%; margin: 0; overflow-x: auto; border-top: 1px solid var(--line); }
