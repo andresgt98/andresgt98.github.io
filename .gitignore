@@ -1,0 +1,10 @@
+# Herramientas locales (no se publican)
+.claude/
+
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+Thumbs.db
