@@ -292,6 +292,17 @@
     $("#copied").textContent = t(ok ? "copiedOk" : "copiedNo");
   });
 
+  /* La foto del final repite su entrada cada vez que vuelve a verse. Se esconde
+     solo cuando sale por completo, para que no parpadee al quedar a medias. */
+  const me = $("#me");
+  if ("IntersectionObserver" in window) {
+    me.classList.add("armed");
+    new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.35) me.classList.add("in");
+      else if (!entry.isIntersecting) me.classList.remove("in");
+    }, { threshold: [0, 0.35] }).observe(me);
+  }
+
   applyEffects();
   applyLanguage();
 

@@ -53,6 +53,7 @@ git push
 | Portadas | `assets/img/projects/` (808 x 632, WebP) |
 | Capturas de un proyecto | `gallery` en `assets/js/data.js` e imágenes en `assets/img/gallery/<id>/` (1280 x 720, WebP) |
 | Imagen al compartir el enlace | `assets/img/og.png` (1200 x 630) |
+| Foto del final de la página | `assets/img/andres.png` (480 x 705, fondo transparente) |
 
 `?lang=en` o `?lang=es` en la dirección fuerza un idioma.
 
