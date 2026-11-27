@@ -213,6 +213,76 @@ const PROJECTS = [
       en: "Pixel art chase on horseback. I programmed Petra’s movement, the lasso attack and defence, the rival’s behaviour and the obstacles."
     },
     videos: []
+  },
+  {
+    id: "la-pastela-pos",
+    theme: { mode: 5, colors: ["#1c0e05", "#8a4b14", "#ffc978"] },
+    tags: ["web"],
+    tech: "React, TypeScript, Firebase",
+    title: { es: "La Pastela POS", en: "La Pastela POS" },
+    text: {
+      es: "Punto de venta para una pastelería, en Windows y Android: ventas, mesas, inventario, cierres y reportes.",
+      en: "Point of sale for a pastry shop on Windows and Android: sales, tables, inventory, closings and reports."
+    },
+    videos: [],
+    gallery: [
+      { file: "ventas", name: { es: "Ventas", en: "Sales" }, alt: { es: "Pantalla de ventas con la cuenta actual", en: "Sales screen with the current order" } },
+      { file: "estadisticas", name: { es: "Utilidad", en: "Profit" }, alt: { es: "Utilidad del día y productos más vendidos", en: "Daily profit and best sellers" } },
+      { file: "mensual", name: { es: "Mensual", en: "Monthly" }, alt: { es: "Resumen mensual y gastos administrativos", en: "Monthly summary and overhead costs" } },
+      { file: "inventario", name: { es: "Inventario", en: "Inventory" }, alt: { es: "Inventario de la sede con alertas", en: "Store inventory with alerts" } },
+      { file: "cierres", name: { es: "Cierres", en: "Closings" }, alt: { es: "Historial de cierres diarios", en: "Daily closing history" } },
+      { file: "mesas", name: { es: "Mesas", en: "Tables" }, alt: { es: "Mesas y cuentas abiertas", en: "Tables and open tabs" } }
+    ]
+  }
+];
+
+/* Reportes que se muestran en el celular de la sección de software. Las imágenes
+   están en assets/img/pos/ y las cifras son de demostración. */
+const PHONE_SCREENS = [
+  {
+    file: "caja",
+    name: { es: "Cuadre de caja", en: "Cash count" },
+    text: { es: "Cuánto efectivo debe haber en la caja al cerrar.", en: "How much cash the drawer should hold at closing." },
+    stats: [
+      { label: { es: "Efectivo neto", en: "Net cash" }, value: "$ 354.000" },
+      { label: { es: "Esperado en caja", en: "Expected in drawer" }, value: "$ 1.054.000" }
+    ]
+  },
+  {
+    file: "utilidad",
+    name: { es: "Utilidad del día", en: "Daily profit" },
+    text: { es: "Ventas menos compras, gastos y consumo interno, por categoría.", en: "Sales minus purchases, expenses and staff consumption, by category." },
+    stats: [
+      { label: { es: "Ventas del día", en: "Sales today" }, value: "$ 1.018.600" },
+      { label: { es: "Utilidad neta", en: "Net profit" }, value: "$ 794.000" }
+    ]
+  },
+  {
+    file: "mensual",
+    name: { es: "Resumen mensual", en: "Monthly summary" },
+    text: { es: "Ventas por método de pago y gastos fijos del mes.", en: "Sales by payment method and monthly fixed costs." },
+    stats: [
+      { label: { es: "Ventas del mes", en: "Sales this month" }, value: "$ 23.278.100" },
+      { label: { es: "Gastos fijos", en: "Fixed costs" }, value: "$ 4.785.000" }
+    ]
+  },
+  {
+    file: "horas",
+    name: { es: "Horas pico y pedidos", en: "Peak hours and orders" },
+    text: { es: "Qué se vende en cada franja y cuánto conviene pedir.", en: "What sells in each time slot and how much to order." },
+    stats: [
+      { label: { es: "Franja más activa", en: "Busiest slot" }, value: "2 a 5 p. m." },
+      { label: { es: "Ventas en la franja", en: "Sales in that slot" }, value: "25" }
+    ]
+  },
+  {
+    file: "ventas",
+    name: { es: "Venta desde el celular", en: "Selling on the phone" },
+    text: { es: "El mismo catálogo del mostrador, en pantalla vertical.", en: "The counter catalogue on a portrait screen." },
+    stats: [
+      { label: { es: "Venta en curso", en: "Current order" }, value: "$ 12.800" },
+      { label: { es: "Productos", en: "Items" }, value: "3" }
+    ]
   }
 ];
 
@@ -232,7 +302,8 @@ const UI = {
     vr: "Realidad virtual",
     games: "Juegos",
     ports: "Consola y móvil",
-    web: "Web",
+    web: "Web y apps",
+    zoom: "Ampliar captura",
     shown: "proyectos visibles",
     copiedOk: "Correo copiado.",
     copiedNo: "No se pudo copiar. Selecciona el correo y cópialo."
@@ -275,17 +346,24 @@ const UI = {
     featuredLabel: "Featured projects",
     workTitle: "Project collection",
     filterLabel: "Filter projects",
-    softTitle: "Point of sale for a pastry shop",
+    softTitle: "La Pastela POS",
     softStatus: "In development with React",
-    softText: "I also build business software. This system brings counter sales and business control together in one application.",
-    feat1: "Cash register",
-    feat1d: "Records the day’s sales at the counter.",
-    feat2: "Sales overview",
-    feat2d: "An app to check how sales are going.",
-    feat3: "Monthly records",
-    feat3d: "Sales history organized by month.",
-    feat4: "Cash closing",
-    feat4d: "Closes and reconciles the register at the end of each day.",
+    softText: "Point of sale for a pastry shop with several locations. Sales happen on the counter computer and the business is reviewed from a phone, with the same app for Windows and Android.",
+    hudTitle: "Reports on the phone",
+    deskTitle: "On the counter computer",
+    demoNote: "Real screenshots of the app with demo data.",
+    feat1: "Register and tables",
+    feat1d: "Cash, QR or card payments, plus open table tabs with pre-bills.",
+    feat2: "Per-store inventory",
+    feat2d: "Stock, purchases, spoilage and low-stock alerts for each location.",
+    feat3: "Reports",
+    feat3d: "Daily and monthly profit, sales by category and best sellers.",
+    feat4: "Peak hours and orders",
+    feat4d: "Busiest time slots and suggested order quantities.",
+    feat5: "Cash closing",
+    feat5d: "Daily closings and monthly reports with Excel, CSV and PDF export.",
+    feat6: "Works offline",
+    feat6d: "Sales made without internet are stored and synced when the network returns.",
     aboutTitle: "Profile",
     aboutText1: "I’m a software developer with more than 8 years of experience building interactive products with Unity and C#, from mobile and console games to virtual reality simulators.",
     aboutText2: "I have led programming teams, reviewed code and taken projects from start to release. Today I’m expanding into web, mobile and desktop applications.",
@@ -313,7 +391,8 @@ const UI = {
     vr: "Virtual reality",
     games: "Games",
     ports: "Console and mobile",
-    web: "Web",
+    web: "Web and apps",
+    zoom: "Enlarge screenshot",
     shown: "projects shown",
     copiedOk: "Email copied.",
     copiedNo: "Couldn’t copy. Select the email and copy it."

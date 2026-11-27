@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 <body>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -75,20 +75,55 @@
       <div class="panel two">
         <div>
           <p class="tag" data-i18n="softStatus">En desarrollo con React</p>
-          <h2 id="soft-title" data-i18n="softTitle">Punto de venta para una pastelería</h2>
-          <p class="lead" data-i18n="softText">También construyo software de gestión. Este sistema reúne la venta en mostrador y el control del negocio en una sola aplicación.</p>
-          <p class="lead" data-i18n="softMore">Además desarrollo aplicaciones web, de escritorio y Android con React, Electron y Android Studio, con apoyo de Claude Code, Gemini CLI y Codex.</p>
-          <div class="ai">
-            <h3 data-i18n="aiTitle">Cómo uso la IA</h3>
-            <p data-i18n="aiText">Trabajo con agentes de terminal que leen el repositorio, proponen cambios, ejecutan comandos y pruebas. Reviso cada cambio como el PR de un compañero. Así prototipo más rápido, automatizo tareas repetitivas y dedico más tiempo a diseño y decisiones técnicas.</p>
-          </div>
+          <h2 id="soft-title" data-i18n="softTitle">La Pastela POS</h2>
+          <p class="lead" data-i18n="softText">Punto de venta para una pastelería con varias sedes. Se vende en el computador del mostrador y el negocio se revisa desde el celular, con la misma aplicación para Windows y Android.</p>
+          <ul class="tech" translate="no">
+            <li>React</li><li>TypeScript</li><li>Vite</li><li>Firebase Firestore</li><li>Capacitor, Android</li><li>Electron, Windows</li>
+          </ul>
         </div>
         <ul class="missions">
-          <li><h3 data-i18n="feat1">Caja registradora</h3><p data-i18n="feat1d">Registro de las ventas del día en el mostrador.</p></li>
-          <li><h3 data-i18n="feat2">Consulta de ventas</h3><p data-i18n="feat2d">Una aplicación para revisar cómo van las ventas.</p></li>
-          <li><h3 data-i18n="feat3">Registros mensuales</h3><p data-i18n="feat3d">Historial de ventas organizado por mes.</p></li>
-          <li><h3 data-i18n="feat4">Cierres de caja</h3><p data-i18n="feat4d">Cierre y control del dinero al final de cada jornada.</p></li>
+          <li><h3 data-i18n="feat1">Caja y mesas</h3><p data-i18n="feat1d">Cobro en efectivo, QR o tarjeta, y cuentas abiertas por mesa con pre-factura.</p></li>
+          <li><h3 data-i18n="feat2">Inventario por sede</h3><p data-i18n="feat2d">Existencias, compras, mermas y alertas de stock en cada local.</p></li>
+          <li><h3 data-i18n="feat3">Reportes</h3><p data-i18n="feat3d">Utilidad del día y del mes, ventas por categoría y productos más vendidos.</p></li>
+          <li><h3 data-i18n="feat4">Horas pico y pedidos</h3><p data-i18n="feat4d">Franjas de mayor venta y sugerencia de cuánto pedir.</p></li>
+          <li><h3 data-i18n="feat5">Cierres de caja</h3><p data-i18n="feat5d">Cierres diarios y reportes mensuales con exportación a Excel, CSV y PDF.</p></li>
+          <li><h3 data-i18n="feat6">Funciona sin conexión</h3><p data-i18n="feat6d">Las ventas hechas sin internet se guardan y se sincronizan al volver la red.</p></li>
         </ul>
+      </div>
+
+      <div class="panel hud">
+        <div class="hud-menu">
+          <h3 id="hud-title" data-i18n="hudTitle">Reportes en el celular</h3>
+          <div class="hud-tabs" id="hud-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="hud-title"></div>
+          <p class="demo-note" data-i18n="demoNote">Capturas reales de la app con datos de demostración.</p>
+        </div>
+        <div class="hud-stage">
+          <div class="phone" id="phone" role="tabpanel">
+            <div class="phone-screen">
+              <div class="phone-status" aria-hidden="true"><span>9:41</span><i></i><span>5G</span></div>
+              <img class="phone-head" id="phone-head" alt="" width="780" height="310" loading="lazy">
+              <div class="phone-body" id="phone-body" tabindex="0"><img id="phone-shot" alt="" width="780" height="2800" loading="lazy"></div>
+            </div>
+          </div>
+          <dl class="readout" id="readout"></dl>
+        </div>
+      </div>
+
+      <div class="panel desk">
+        <div class="desk-head">
+          <h3 id="desk-title" data-i18n="deskTitle">En el computador del mostrador</h3>
+          <div class="desk-tabs" id="desk-tabs" role="group" aria-labelledby="desk-title"></div>
+        </div>
+        <button type="button" class="window" id="desk-open"><img id="desk-shot" alt="" width="1600" height="900" loading="lazy"></button>
+        <p class="demo-note" id="desk-caption" aria-live="polite"></p>
+      </div>
+
+      <div class="panel two more">
+        <p class="lead" data-i18n="softMore">Además desarrollo aplicaciones web, de escritorio y Android con React, Electron y Android Studio, con apoyo de Claude Code, Gemini CLI y Codex.</p>
+        <div class="ai">
+          <h3 data-i18n="aiTitle">Cómo uso la IA</h3>
+          <p data-i18n="aiText">Trabajo con agentes de terminal que leen el repositorio, proponen cambios, ejecutan comandos y pruebas. Reviso cada cambio como el PR de un compañero. Así prototipo más rápido, automatizo tareas repetitivas y dedico más tiempo a diseño y decisiones técnicas.</p>
+        </div>
       </div>
     </section>
 
@@ -186,8 +221,8 @@
     <div class="player-foot" id="player-foot"></div>
   </dialog>
 
-  <script src="assets/js/data.js?v=3"></script>
-  <script src="assets/js/background.js?v=3"></script>
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/background.js?v=4"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

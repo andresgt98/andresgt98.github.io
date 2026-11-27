@@ -56,6 +56,7 @@
     state.effects = !state.effects;
     store.set("fx", state.effects ? "on" : "off");
     applyEffects();
+    wake();
   });
   reduced.addEventListener("change", () => {
     if (store.get("fx")) return;
@@ -248,6 +249,126 @@
     }, t(f))));
   };
 
+  /* Software: celular con los reportes y capturas de escritorio. */
+  const pos = byId["la-pastela-pos"];
+  const phoneBody = $("#phone-body");
+  /* taken: alguien tomó el control y ya no se avanza solo. held: puntero encima. */
+  const phone = { index: 0, taken: false, visible: false, held: false, frame: 0, last: 0, rest: 0, y: 0 };
+  const phoneTabs = () => $$("#hud-tabs [role=tab]");
+
+  const showScreen = (index) => {
+    phone.index = index;
+    const screen = PHONE_SCREENS[index];
+    phoneTabs().forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      tab.style.setProperty("--p", 0);
+    });
+    /* En pantallas angostas las pestañas se deslizan: la activa queda a la vista. */
+    const list = $("#hud-tabs");
+    list.scrollLeft += phoneTabs()[index].getBoundingClientRect().left - list.getBoundingClientRect().left;
+    $("#phone").setAttribute("aria-labelledby", `hud-tab-${screen.file}`);
+    $("#phone-head").src = `assets/img/pos/${screen.file}-head.webp`;
+    const picture = $("#phone-shot");
+    picture.height = screen.file === "ventas" ? 1240 : 2800;
+    picture.src = `assets/img/pos/${screen.file}-body.webp`;
+    picture.alt = `${screen.name[state.lang]}. ${screen.text[state.lang]}`;
+    phoneBody.scrollTop = 0;
+    phone.y = 0;
+    phone.rest = 1.6;
+    $("#readout").replaceChildren(...screen.stats.map((s) => el("div", {},
+      el("dt", {}, s.label[state.lang]), el("dd", { translate: "no" }, s.value))));
+    /* Reinicia la animación de entrada de la pantalla. */
+    const frame = $(".phone-screen");
+    frame.classList.remove("swap");
+    void frame.offsetWidth;
+    frame.classList.add("swap");
+  };
+
+  /* Recorre el reporte solo y, al llegar al final, pasa al siguiente. */
+  const canPlay = () => phone.visible && !phone.taken && state.effects && !player.open;
+  const autoplay = (now) => {
+    const seconds = Math.min((now - phone.last) / 1000, 0.1);
+    phone.last = now;
+    phone.frame = 0;
+    if (!canPlay()) return;
+    const picture = $("#phone-shot");
+    if (!phone.held && picture.complete) {
+      const room = phoneBody.scrollHeight - phoneBody.clientHeight;
+      const done = phone.y >= room - 1;
+      if (phone.rest > 0) phone.rest -= seconds;
+      else if (done) showScreen((phone.index + 1) % PHONE_SCREENS.length);
+      else {
+        phone.y = Math.min(room, phone.y + seconds * 75);
+        phoneBody.scrollTop = phone.y;
+        if (phone.y >= room - 1) phone.rest = 2;
+      }
+    }
+    phone.frame = requestAnimationFrame(autoplay);
+  };
+  const wake = () => {
+    if (phone.frame || !canPlay()) return;
+    phone.last = performance.now();
+    phone.y = phoneBody.scrollTop;
+    phone.frame = requestAnimationFrame(autoplay);
+  };
+
+  phoneBody.addEventListener("scroll", () => {
+    const room = phoneBody.scrollHeight - phoneBody.clientHeight;
+    phoneTabs()[phone.index]?.style.setProperty("--p", room > 0 ? (phoneBody.scrollTop / room).toFixed(3) : 1);
+  }, { passive: true });
+  ["pointerdown", "wheel", "touchstart", "keydown"].forEach((type) =>
+    phoneBody.addEventListener(type, () => { phone.taken = true; }, { passive: true }));
+  $("#phone").addEventListener("pointerenter", () => { phone.held = true; });
+  $("#phone").addEventListener("pointerleave", () => { phone.held = false; });
+
+  const renderPhone = () => {
+    $("#hud-tabs").replaceChildren(...PHONE_SCREENS.map((screen, i) => el("button", {
+      type: "button", role: "tab", class: "hud-tab", id: `hud-tab-${screen.file}`, "aria-controls": "phone",
+      onclick: () => { phone.taken = true; showScreen(i); }
+    }, el("strong", {}, screen.name[state.lang]), el("span", {}, screen.text[state.lang]))));
+    showScreen(phone.index);
+  };
+  $("#hud-tabs").addEventListener("keydown", (event) => {
+    const last = PHONE_SCREENS.length - 1, now = phone.index;
+    const next = {
+      ArrowDown: now === last ? 0 : now + 1, ArrowRight: now === last ? 0 : now + 1,
+      ArrowUp: now === 0 ? last : now - 1, ArrowLeft: now === 0 ? last : now - 1,
+      Home: 0, End: last
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    phone.taken = true;
+    showScreen(next);
+    phoneTabs()[next].focus();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      phone.visible = entry.isIntersecting;
+      wake();
+    }, { threshold: 0.25 }).observe($(".hud-stage"));
+  }
+
+  let deskIndex = 0;
+  const showDesk = (index) => {
+    deskIndex = index;
+    const { file, alt } = pos.gallery[index];
+    const picture = $("#desk-shot");
+    picture.src = `assets/img/gallery/${pos.id}/${file}.webp`;
+    picture.alt = alt[state.lang];
+    $("#desk-open").setAttribute("aria-label", `${t("zoom")}: ${alt[state.lang]}`);
+    $("#desk-caption").textContent = alt[state.lang];
+    $$("#desk-tabs .chip").forEach((c, i) => c.setAttribute("aria-pressed", String(i === index)));
+  };
+  const renderDesk = () => {
+    $("#desk-tabs").replaceChildren(...pos.gallery.map((g, i) => el("button", {
+      type: "button", class: "chip", onclick: () => showDesk(i)
+    }, g.name[state.lang])));
+    showDesk(deskIndex);
+  };
+  $("#desk-open").addEventListener("click", () => openGallery(pos, deskIndex));
+  player.addEventListener("close", () => wake());
+
   /* Sección activa en la barra; al volver a la portada regresa su paleta. */
   const links = $$(".top nav a");
   const sections = links.map((a) => $(a.getAttribute("href")));
@@ -263,6 +384,9 @@
     if (returning) {
       clearTimeout(hover);
       Background.set(byId[state.featured].theme);
+    } else if (active.id === "software") {
+      clearTimeout(hover);
+      Background.set(pos.theme);
     }
   };
   addEventListener("scroll", spy, { passive: true });
@@ -278,6 +402,8 @@
     renderParty();
     renderFilters();
     renderGrid();
+    renderPhone();
+    renderDesk();
   };
 
   $$("[data-lang]").forEach((button) => button.addEventListener("click", () => {
