@@ -135,7 +135,7 @@
 
   const credits = (p) => el("p", { class: "credits" },
     el("span", { translate: "no" }, p.tech),
-    el("span", {}, `${t("madeWith")} ${p.studio}`));
+    p.studio && el("span", {}, `${t("madeWith")} ${p.studio}`));
 
   /* Sala de selección de la portada */
   const renderBriefing = () => {

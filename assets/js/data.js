@@ -201,6 +201,18 @@ const PROJECTS = [
     },
     studio: "Indie Level Studio",
     videos: []
+  },
+  {
+    id: "lazo-de-petra",
+    theme: { mode: 8, colors: ["#1a1016", "#a8481f", "#fbdfb7"] },
+    tags: ["games"],
+    tech: "Unreal Engine 5, C++, PaperZD",
+    title: { es: "El lazo de Petra", en: "El lazo de Petra" },
+    text: {
+      es: "Persecución a caballo en pixel art. Programé el movimiento de Petra, el ataque y la defensa con el lazo, el comportamiento del rival y los obstáculos.",
+      en: "Pixel art chase on horseback. I programmed Petra’s movement, the lasso attack and defence, the rival’s behaviour and the obstacles."
+    },
+    videos: []
   }
 ];
 
