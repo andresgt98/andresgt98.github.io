@@ -274,6 +274,7 @@
     $$("[data-i18n-label]").forEach((n) => { n.setAttribute("aria-label", t(n.dataset.i18nLabel)); });
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
     $("#copied").textContent = "";
+    $("#whatsapp").href = `https://wa.me/573194181126?text=${encodeURIComponent(t("waText"))}`;
     renderParty();
     renderFilters();
     renderGrid();
