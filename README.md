@@ -27,6 +27,8 @@ git push -u origin main
 
 3. En el repositorio, entra a **Settings > Pages** y comprueba que la fuente sea *Deploy from a branch*, rama `main`, carpeta `/ (root)`.
 
+Si cambiaste algún archivo de `assets/css/` o `assets/js/`, sube en uno el número `?v=` de las cuatro referencias de `index.html` antes de publicar. Así el navegador no mezcla la página nueva con estilos o código que tenía guardados.
+
 Para publicar cambios posteriores:
 
 ```powershell
