@@ -2,7 +2,7 @@
    y pon su imagen en assets/img/projects/ (proporción 808 x 632). */
 
 /* Orden de los proyectos destacados en el menú de la portada. */
-const FEATURED = ["nine-years-mobile", "next-legends", "tmnt-rooftop-mayhem", "hidrocarburos-floorhand", "captain-toonhead"];
+const FEATURED = ["nine-years-mobile", "next-legends", "tmnt-rooftop-mayhem", "into-the-dead-2", "captain-toonhead"];
 
 const FILTERS = ["all", "vr", "games", "ports", "web"];
 
@@ -65,6 +65,23 @@ const PROJECTS = [
     links: [
       { label: "Nex Playground", url: "https://www.nexplayground.com/en-gb/games/teenage-mutant-ninja-turtles-rooftop-mayhem" }
     ]
+  },
+  {
+    id: "into-the-dead-2",
+    theme: { mode: 10, colors: ["#0a1013", "#2b4146", "#a6cdc2"] },
+    logo: "into-the-dead-2-logo.webp",
+    short: { es: "Into the Dead 2", en: "Into the Dead 2" },
+    focus: "50% center",
+    tags: ["games", "ports"],
+    tech: "iOS, Android",
+    title: { es: "Into the Dead 2", en: "Into the Dead 2" },
+    period: { es: "8 jul – 8 oct 2026 · 3 meses como contratista", en: "Jul 8 – Oct 8, 2026 · 3 months as a contractor" },
+    text: {
+      es: "Juego de supervivencia zombi de PikPok, lanzado en 2017, que superó los 6 millones de descargas en su primera semana. Hice soporte y mantenimiento: atención de deuda técnica, resolución de errores e implementación de nuevas funcionalidades, bajo la guía de los líderes del proyecto.",
+      en: "PikPok’s zombie survival game, released in 2017, which passed 6 million downloads in its first week. I handled support and maintenance: technical debt, bug fixing and new features, under the guidance of the project leads."
+    },
+    studio: "PikPok",
+    videos: ["4SxSFPYvSS0"]
   },
   {
     id: "hidrocarburos-floorhand",

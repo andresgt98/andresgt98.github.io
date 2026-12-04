@@ -136,7 +136,8 @@
 
   const credits = (p) => el("p", { class: "credits" },
     el("span", { translate: "no" }, p.tech),
-    p.studio && el("span", {}, `${t("madeWith")} ${p.studio}`));
+    p.studio && el("span", {}, `${t("madeWith")} ${p.studio}`),
+    p.period && el("span", { class: "period" }, p.period[state.lang]));
 
   /* Sala de selección de la portada */
   const renderBriefing = () => {
@@ -173,6 +174,7 @@
       },
         el("span", { class: "slot-inner" },
           el("img", { src: image(p), alt: "", width: 808, height: 632, style: `object-position: ${p.focus || "center"}` }),
+          p.logo && el("img", { class: "title-logo", src: `assets/img/projects/${p.logo}`, alt: "", width: 480, height: 162 }),
           el("span", { class: "slot-name" }, (p.short || p.title)[state.lang])));
     }));
     choose(state.featured);
@@ -210,12 +212,13 @@
     const list = PROJECTS.filter((p) => state.filter === "all" || p.tags.includes(state.filter));
     $("#grid").replaceChildren(...list.map((p) => {
       const picture = el("img", { src: image(p), alt: "", width: 808, height: 632, loading: "lazy" });
+      const logo = p.logo && el("img", { class: "title-logo", src: `assets/img/projects/${p.logo}`, alt: "", width: 480, height: 162, loading: "lazy" });
       const cover = p.videos.length
         ? el("button", { type: "button", class: "cover", "aria-label": `${t("watch")}: ${p.title[state.lang]}`, onclick: () => openVideo(p) },
-            picture, el("span", { class: "play", "aria-hidden": "true" }))
+            picture, logo, el("span", { class: "play", "aria-hidden": "true" }))
         : p.gallery
-          ? el("button", { type: "button", class: "cover", "aria-label": `${t("screenshots")}: ${p.title[state.lang]}`, onclick: () => openGallery(p) }, picture)
-          : el("div", { class: "cover" }, picture);
+          ? el("button", { type: "button", class: "cover", "aria-label": `${t("screenshots")}: ${p.title[state.lang]}`, onclick: () => openGallery(p) }, picture, logo)
+          : el("div", { class: "cover" }, picture, logo);
       const card = el("li", { class: "card", style: `--own: ${p.theme.colors[2]}; view-transition-name: card-${p.id}` },
         cover,
         el("h3", {}, p.title[state.lang]),

@@ -225,6 +225,41 @@ window.Background = (() => {
       return col;
     }
 
+    /* 10: maizal bajo la tormenta, con niebla, ceniza y latidos (sin formas que se repitan) */
+    vec3 dead(vec2 p, float t, vec3 a, vec3 b, vec3 c) {
+      float h = 0.02;
+      vec3 col = mix(b * 0.5, a, smoothstep(h, 0.7, p.y));
+      /* Nubes de tormenta que avanzan despacio */
+      col += c * 0.13 * smoothstep(0.42, 0.85, fbm(vec2(p.x * 1.1 + t * 0.02, p.y * 2.4 - t * 0.012))) * smoothstep(h, 0.5, p.y);
+      /* Luna velada por la bruma */
+      vec2 sp = (p - vec2(0.36, h + 0.14)) * vec2(1.0, 1.15);
+      float sl = length(sp);
+      col += c * (0.04 / (sl + 0.07) + (1.0 - smoothstep(0.05, 0.09, sl)) * 0.22 * (0.92 + 0.08 * sin(t * 0.6)));
+      col += c * exp(-abs(p.y - h) * 4.0) * (0.2 + 0.04 * sin(t * 0.8));
+      if (p.y < h) col = mix(a * 0.35, b * 0.5, exp(-(h - p.y) * 5.0));
+      /* Bancos de niebla en tres capas que se desplazan distinto */
+      for (int i = 0; i < 3; i++) {
+        float k = float(i);
+        float n = fbm(vec2(p.x * (1.3 + k * 0.5) + t * (0.03 + k * 0.025), p.y * (2.2 + k * 0.8) + k * 7.0 - t * 0.02));
+        float band = exp(-abs(p.y - (h - 0.04 - k * 0.1)) * (3.2 - k * 0.6));
+        col = mix(col, b * 0.9 + c * 0.07, smoothstep(0.36, 0.8, n) * band * (0.55 + k * 0.1));
+      }
+      /* Maizal: dos capas de silueta irregular que el viento mece */
+      float xf = p.x + sin(t * 0.7 + p.x * 2.5) * 0.012;
+      float far = -0.25 + 0.1 * fbm(vec2(xf * 2.4 + 9.0, 1.7)) + 0.04 * noise(vec2(xf * 85.0, t * 0.12));
+      col = mix(col, mix(b * 0.45, a, 0.35), 1.0 - smoothstep(far - 0.004, far + 0.004, p.y));
+      float xn = p.x * 1.35 + sin(t * 0.9 + p.x * 3.1 + 1.0) * 0.02 + 3.0;
+      float near = -0.3 + 0.12 * fbm(vec2(xn * 2.0, 4.1)) + 0.06 * noise(vec2(xn * 60.0, t * 0.15 + 5.0));
+      col = mix(col, a * 0.08, 1.0 - smoothstep(near - 0.005, near + 0.005, p.y));
+      /* Ceniza que cae empujada por el viento */
+      vec2 ap = vec2(p.x + p.y * 0.5, -p.y);
+      col += c * (sparks(ap, t, 9.0, 0.22) * 0.5 + sparks(ap + 2.7, t, 16.0, 0.35) * 0.35);
+      /* Latido lento en los bordes */
+      float beat = pow(max(sin(t * 2.4), 0.0), 8.0);
+      col += c * beat * smoothstep(0.45, 1.15, length(p * vec2(0.8, 1.0))) * 0.1;
+      return col;
+    }
+
     vec3 scene(float m, vec2 p, float t, vec3 a, vec3 b, vec3 c) {
       if (m < 0.5) return shadows(p, t, a, b, c);
       if (m < 1.5) return arena(p, t, a, b, c);
@@ -235,7 +270,8 @@ window.Background = (() => {
       if (m < 6.5) return grid(p, t, a, b, c);
       if (m < 7.5) return cells(p, t, a, b, c);
       if (m < 8.5) return pixels(p, t, a, b, c);
-      return aurora(p, t, a, b, c);
+      if (m < 9.5) return aurora(p, t, a, b, c);
+      return dead(p, t, a, b, c);
     }
 
     void main() {
