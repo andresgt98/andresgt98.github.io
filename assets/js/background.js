@@ -225,7 +225,7 @@ window.Background = (() => {
       return col;
     }
 
-    /* 10: maizal bajo la tormenta, con niebla, ceniza y latidos (sin formas que se repitan) */
+    /* 10: maizal bajo la tormenta, con niebla, lluvia, truenos ocasionales y latidos */
     vec3 dead(vec2 p, float t, vec3 a, vec3 b, vec3 c) {
       float h = 0.02;
       vec3 col = mix(b * 0.5, a, smoothstep(h, 0.7, p.y));
@@ -237,6 +237,23 @@ window.Background = (() => {
       col += c * (0.04 / (sl + 0.07) + (1.0 - smoothstep(0.05, 0.09, sl)) * 0.22 * (0.92 + 0.08 * sin(t * 0.6)));
       col += c * exp(-abs(p.y - h) * 4.0) * (0.2 + 0.04 * sin(t * 0.8));
       if (p.y < h) col = mix(a * 0.35, b * 0.5, exp(-(h - p.y) * 5.0));
+      /* Truenos: cada 9 s se sortea si cae uno (posición y momento al azar), con doble destello */
+      float cyc = floor(t / 9.0);
+      float e = t - cyc * 9.0 - (1.5 + hash(vec2(cyc, 7.0)) * 5.0);
+      float e2 = e - 0.22;
+      float flash = clamp(exp(-max(e, 0.0) * 7.0) * step(0.0, e) + 0.7 * exp(-max(e2, 0.0) * 9.0) * step(0.0, e2), 0.0, 1.0)
+                  * step(0.35, hash(vec2(cyc, 3.0)));
+      if (flash > 0.01 && p.y > h) {
+        col += c * flash * 0.4 * (0.35 + 0.65 * smoothstep(h, 0.55, p.y));
+        float bx = (hash(vec2(cyc, 5.0)) - 0.5) * 1.3 + (fbm(vec2(p.y * 5.0, cyc * 3.1)) - 0.5) * 0.45 + (p.y - h) * (hash(vec2(cyc, 9.0)) - 0.5) * 0.5;
+        float d = abs(p.x - bx);
+        float yb = h + 0.12 + hash(vec2(cyc, 11.0)) * 0.25;
+        float bx2 = bx + (yb - p.y) * (step(0.5, hash(vec2(cyc, 13.0))) * 1.6 - 0.8) + (fbm(vec2(p.y * 9.0, cyc * 1.7 + 4.0)) - 0.5) * 0.1;
+        float d2 = abs(p.x - bx2);
+        float strike = smoothstep(0.007, 0.0, d) + 0.007 / (d + 0.02)
+                     + step(p.y, yb) * (smoothstep(0.005, 0.0, d2) * 0.6 + 0.01 / (d2 + 0.03));
+        col += mix(c, vec3(1.0), 0.65) * strike * flash * 0.9;
+      }
       /* Bancos de niebla en tres capas que se desplazan distinto */
       for (int i = 0; i < 3; i++) {
         float k = float(i);
@@ -251,9 +268,17 @@ window.Background = (() => {
       float xn = p.x * 1.35 + sin(t * 0.9 + p.x * 3.1 + 1.0) * 0.02 + 3.0;
       float near = -0.3 + 0.12 * fbm(vec2(xn * 2.0, 4.1)) + 0.06 * noise(vec2(xn * 60.0, t * 0.15 + 5.0));
       col = mix(col, a * 0.08, 1.0 - smoothstep(near - 0.005, near + 0.005, p.y));
-      /* Ceniza que cae empujada por el viento */
-      vec2 ap = vec2(p.x + p.y * 0.5, -p.y);
-      col += c * (sparks(ap, t, 9.0, 0.22) * 0.5 + sparks(ap + 2.7, t, 16.0, 0.35) * 0.35);
+      /* Lluvia inclinada en dos capas: la cercana es más gruesa y rápida */
+      for (int i = 0; i < 2; i++) {
+        float k = float(i);
+        float rx = (p.x + p.y * 0.3) * (80.0 - k * 38.0);
+        float cx = floor(rx);
+        float spd = 1.5 + k * 1.1 + hash(vec2(cx, 1.0 + k)) * 0.9;
+        float drop = fract(p.y * (1.3 - k * 0.3) + t * spd + hash(vec2(cx, 2.0 + k)) * 9.0);
+        float line = smoothstep(0.16 + k * 0.1, 0.0, abs(fract(rx) - 0.5)) * step(0.9 - k * 0.04, hash(vec2(cx, 3.0 + k)));
+        float tail = step(0.78, drop) * (1.0 - (drop - 0.78) / 0.22);
+        col += mix(c, vec3(0.8, 0.9, 0.95), 0.4) * line * tail * (0.28 + k * 0.14);
+      }
       /* Latido lento en los bordes */
       float beat = pow(max(sin(t * 2.4), 0.0), 8.0);
       col += c * beat * smoothstep(0.45, 1.15, length(p * vec2(0.8, 1.0))) * 0.1;
