@@ -73,6 +73,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -3; background: 
   font: 800 1.9rem/1 var(--display); text-transform: uppercase; white-space: nowrap;
   transition: color 0.2s;
 }
+.brand-mark { height: 1.05em; width: auto; margin-right: 0.45em; flex: none; }
+.brand-mark .code { stroke: var(--paper); transition: stroke 0.2s; }
+.brand:hover .brand-mark .code { stroke: var(--red); }
 .brand::before { background: var(--paper); clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
 .brand:hover { color: #fff; filter: drop-shadow(0 0 9px rgb(255 70 85 / 0.8)) drop-shadow(0 0 22px rgb(255 70 85 / 0.55)); }
 .brand:hover::before { background: var(--red); }
